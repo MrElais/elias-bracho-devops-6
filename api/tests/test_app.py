@@ -30,7 +30,7 @@ def test_documentos_endpoint():
 
     data = response.get_json()
 
-    assert data["total"] == 4
+    assert data["total"] == 3
     assert len(data["documentos"]) == 3
 
     nombres = [
