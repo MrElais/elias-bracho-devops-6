@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de documentos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 40px;
+            color: #1f2937;
+        }
+
+        main {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 { color: #1d4ed8; }
+
+        .documento {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px #0001;
+        }
+
+        .estado { color: #15803d; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Catálogo de documentos</h1>
+        <p>Consulta de documentos disponibles en el sistema.</p>
+        <section id="catalogo">Cargando documentos...</section>
+    </main>
+
+    <script>
+        async function cargarDocumentos() {
+            const catalogo = document.getElementById("catalogo");
+
+            try {
+                const respuesta = await fetch("/api/documentos");
+
+                if (!respuesta.ok) {
+                    throw new Error("Error al consultar la API");
+                }
+
+                const datos = await respuesta.json();
+
+                catalogo.innerHTML = datos.documentos.map(doc => `
+                    <article class="documento">
+                        <h3>${doc.nombre}</h3>
+                        <p>Categoría: ${doc.categoria}</p>
+                        <p class="estado">Estado: ${doc.estado}</p>
+                    </article>
+                `).join("");
+
+            } catch (error) {
+                catalogo.textContent = "No fue posible cargar los documentos.";
+                console.error(error);
+            }
+        }
+
+        cargarDocumentos();
+    </script>
+</body>
+</html>
